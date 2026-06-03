@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROI Calculator — Beacon AI Partners</title>
+  <meta name="description" content="Tune your brokerage's inputs and watch the modeled annual value of an AI program update live." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e0a13c'/><text x='50' y='72' font-size='64' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%230b1f33'>B</text></svg>">
+</head>
+<body data-page="roi">
+  <div id="site-header"></div>
+
+  <section class="hero" style="padding:64px 0 70px">
+    <div class="container">
+      <span class="eyebrow">Build your business case</span>
+      <h1 style="max-width:760px">Don't take our word for it. Move the sliders.</h1>
+      <p class="lead" style="color:#c5d4e2;max-width:680px">Every assumption is exposed and editable. The model is
+        deliberately conservative — it counts only new commission from faster response plus reclaimed agent time.
+        Staging savings, retention, and fewer deadline misses are upside we don't even count here.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="calc reveal">
+        <div class="calc__inputs">
+          <h3 style="margin-bottom:6px">Your brokerage</h3>
+          <p class="tiny muted" style="margin-bottom:24px">Pre-filled with Harborview's profile. Adjust to match reality.</p>
+
+          <div class="field">
+            <label>Agents in the firm <span class="val" id="v-agents">40</span></label>
+            <input type="range" id="agents" min="5" max="150" step="1" value="40">
+          </div>
+          <div class="field">
+            <label>Leads per agent / month <span class="val" id="v-leads">22</span></label>
+            <input type="range" id="leads" min="5" max="60" step="1" value="22">
+            <div class="hint">Firm-wide: <span id="v-totalleads">880</span> leads/month</div>
+          </div>
+          <div class="field">
+            <label>Current lead → close conversion <span class="val" id="v-conv">1.1%</span></label>
+            <input type="range" id="conv" min="0.3" max="4" step="0.1" value="1.1">
+            <div class="hint">Industry benchmark for online leads: ~0.4–1.2%</div>
+          </div>
+          <div class="field">
+            <label>Avg commission per closed side <span class="val" id="v-comm">$16,000</span></label>
+            <input type="range" id="comm" min="4000" max="35000" step="500" value="16000">
+            <div class="hint">Gross commission your firm earns per closing</div>
+          </div>
+          <div class="field">
+            <label>Inquiries that arrive after hours <span class="val" id="v-after">55%</span></label>
+            <input type="range" id="after" min="20" max="80" step="1" value="55">
+            <div class="hint">Drives how much a 24/7 responder recovers</div>
+          </div>
+
+          <button class="btn btn--ghost" id="reset" style="margin-top:6px">↺ Reset to Harborview</button>
+        </div>
+
+        <div class="calc__output">
+          <span class="eyebrow">Modeled year-1 value</span>
+          <div class="bigresult" id="r-gross">$1.08M</div>
+          <p style="color:var(--slate-400);margin-top:2px">New commission + reclaimed agent capacity, net of program cost.</p>
+
+          <div class="calc__breakdown">
+            <div class="brk-row">
+              <span>New commission (faster + 24/7 response)</span>
+              <span id="r-commission">$720,000</span>
+            </div>
+            <div class="brk-row">
+              <span>↳ from incremental closings</span>
+              <span id="r-deals">+45 deals/yr</span>
+            </div>
+            <div class="brk-row">
+              <span>Reclaimed agent capacity (≈5 hrs/agent/wk)</span>
+              <span id="r-capacity">$432,000</span>
+            </div>
+            <div class="brk-row">
+              <span>Year-1 program cost (build + run)</span>
+              <span id="r-cost">−$86,000</span>
+            </div>
+            <div class="brk-row total">
+              <span>Net year-1 value</span>
+              <span id="r-net">$1,066,000</span>
+            </div>
+          </div>
+
+          <div class="grid grid--2" style="gap:14px;margin-top:22px">
+            <div class="kpi" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1)">
+              <div class="kpi__num" id="r-roi" style="font-size:1.6rem">12.4×</div>
+              <div class="kpi__label">return on program cost</div>
+            </div>
+            <div class="kpi" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1)">
+              <div class="kpi__num" id="r-payback" style="font-size:1.6rem">&lt;1 mo</div>
+              <div class="kpi__label">modeled payback period</div>
+            </div>
+          </div>
+
+          <p class="assumption">
+            <b>How it's calculated.</b> Annual leads = agents × leads/agent × 12. Faster + always-on response lifts
+            conversion by 25% + (25% × after-hours share), a floor consistent with the MIT/InsideSales and HBR
+            speed-to-lead studies. Capacity = agents × 5 hrs/wk × 48 wks × $45 loaded rate. We deliberately exclude
+            staging savings, buyer retention, and deadline-miss avoidance — real value we'd expect on top.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid--3 mt-3">
+        <div class="card reveal">
+          <div class="card__icon">🛡️</div>
+          <h3>Why so conservative?</h3>
+          <p>Because the first rule of a pilot is to beat the number, not the slide. We'd rather under-promise the
+            model and let the live results surprise you.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card__icon card__icon--teal">📏</div>
+          <h3>We agree the metric up front</h3>
+          <p>Before we build, we pick the one number this is judged on — usually incremental closings from
+            after-hours leads — and instrument it from day one.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card__icon card__icon--teal">🚪</div>
+          <h3>No lock-in</h3>
+          <p>If the pilot doesn't move the metric, you don't expand and you owe nothing further. The model has to
+            earn the rollout.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="cta-band reveal">
+        <span class="eyebrow">Like the number?</span>
+        <h2>Let's pressure-test it against your real pipeline.</h2>
+        <p>Bring 90 days of lead and closing data. We'll rebuild this model on your actuals and show you the
+          honest floor before you spend a dollar.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="roadmap.html#engage">Start the pilot →</a>
+          <a class="btn btn--light btn--lg" href="case-studies.html">See firms like yours</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/roi.js"></script>
+</body>
+</html>
