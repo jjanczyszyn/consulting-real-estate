@@ -353,6 +353,117 @@ table.data .pos { color: var(--green-500); font-weight: 700; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .tag { font-size: 0.78rem; background: var(--paper); border: 1px solid var(--slate-200); border-radius: 100px; padding: 5px 12px; color: var(--ink-soft); }
 
+/* ---------- Immersive tour widget ---------- */
+.tour {
+  display: grid; grid-template-columns: 1.6fr 1fr; gap: 0;
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg);
+  border: 1px solid var(--slate-200); background: var(--navy-900);
+}
+.tour__viewer { position: relative; aspect-ratio: 16 / 11; overflow: hidden; }
+.tour__scene {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s ease;
+  display: grid; place-items: center;
+}
+.tour__scene.active { opacity: 1; }
+/* stylized room via layered gradients (floor + back wall + window light) */
+.scene-living { background:
+  linear-gradient(0deg, #b89274 0%, #cda584 28%, transparent 28%),
+  radial-gradient(120% 90% at 75% 18%, rgba(255,247,225,0.7), transparent 55%),
+  linear-gradient(180deg, #6f8aa3, #51708c); }
+.scene-kitchen { background:
+  linear-gradient(0deg, #9aa3ab 0%, #b3bbc2 26%, transparent 26%),
+  radial-gradient(120% 90% at 30% 16%, rgba(255,250,235,0.7), transparent 55%),
+  linear-gradient(180deg, #d8e0e6, #b6c2cc); }
+.scene-bedroom { background:
+  linear-gradient(0deg, #a98c79 0%, #c2a48f 30%, transparent 30%),
+  radial-gradient(120% 90% at 70% 20%, rgba(255,238,210,0.75), transparent 55%),
+  linear-gradient(180deg, #8a7d96, #6b5f7c); }
+.scene-bath { background:
+  linear-gradient(0deg, #cdd6da 0%, #e3eaed 24%, transparent 24%),
+  radial-gradient(120% 90% at 50% 15%, rgba(255,255,255,0.7), transparent 55%),
+  linear-gradient(180deg, #cfe0e6, #a8c4cd); }
+.tour__furn { font-size: clamp(3rem, 9vw, 6rem); filter: drop-shadow(0 14px 22px rgba(0,0,0,0.28)); transform: translateY(8%); }
+.tour__roomtag {
+  position: absolute; top: 16px; left: 16px; z-index: 4;
+  background: rgba(11,31,51,0.62); color: #fff; backdrop-filter: blur(6px);
+  padding: 7px 14px; border-radius: 100px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em;
+}
+.tour__roomtag .dot { color: var(--amber-400); }
+.tour__badge {
+  position: absolute; top: 16px; right: 16px; z-index: 4;
+  background: rgba(224,161,60,0.92); color: var(--navy-900);
+  padding: 6px 12px; border-radius: 100px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+}
+/* navigation hotspots */
+.hotspot {
+  position: absolute; z-index: 5; width: 30px; height: 30px; border-radius: 50%;
+  border: 2px solid #fff; background: rgba(255,255,255,0.22); cursor: pointer;
+  display: grid; place-items: center; color: #fff; font-size: 0.9rem; backdrop-filter: blur(2px);
+  box-shadow: 0 0 0 0 rgba(255,255,255,0.55); animation: ping 2.4s ease-out infinite;
+}
+.hotspot:hover { background: var(--amber-500); border-color: var(--amber-400); color: var(--navy-900); }
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.5); }
+  70% { box-shadow: 0 0 0 14px rgba(255,255,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+}
+.tour__controls {
+  position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 6;
+  display: flex; gap: 8px; align-items: center;
+  background: rgba(11,31,51,0.6); backdrop-filter: blur(8px); padding: 7px 10px; border-radius: 100px;
+}
+.tour__nav {
+  width: 34px; height: 34px; border-radius: 50%; border: none; cursor: pointer;
+  background: rgba(255,255,255,0.16); color: #fff; font-size: 1rem; display: grid; place-items: center;
+  transition: background 0.15s;
+}
+.tour__nav:hover { background: var(--amber-500); color: var(--navy-900); }
+.tour__pips { display: flex; gap: 6px; padding: 0 6px; }
+.tour__pip { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.2s; }
+.tour__pip.on { background: var(--amber-400); width: 20px; border-radius: 100px; }
+/* floor-plan side panel */
+.tour__map { background: var(--navy-800); padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.tour__map h4 { color: #fff; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.tour__map svg { width: 100%; height: auto; }
+.tour__map .room { fill: rgba(255,255,255,0.06); stroke: rgba(255,255,255,0.25); stroke-width: 1.5; cursor: pointer; transition: fill 0.2s; }
+.tour__map .room:hover { fill: rgba(224,161,60,0.25); }
+.tour__map .room.active { fill: rgba(224,161,60,0.85); stroke: var(--amber-400); }
+.tour__map .rlabel { fill: #cdd9e4; font-size: 8px; font-weight: 600; pointer-events: none; }
+.tour__map .room.active + .rlabel { fill: var(--navy-900); }
+.tour__capnote { font-size: 0.78rem; color: var(--slate-400); margin-top: auto; line-height: 1.5; }
+.tour__capnote b { color: var(--amber-400); }
+
+/* iPhone scan illustration */
+.scanphone {
+  width: 190px; aspect-ratio: 9/19; border-radius: 30px; background: #0b1f33;
+  border: 7px solid #1c2c3d; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; flex-shrink: 0;
+}
+.scanphone__screen { position: absolute; inset: 0; background:
+  radial-gradient(120% 80% at 50% 30%, rgba(255,247,225,0.5), transparent 60%),
+  linear-gradient(180deg, #6f8aa3 0%, #51708c 55%, #cda584 55%, #b89274 100%); }
+.scanphone__grid { position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(31,158,143,0.55) 1px, transparent 1px), linear-gradient(90deg, rgba(31,158,143,0.55) 1px, transparent 1px);
+  background-size: 22px 22px; mix-blend-mode: screen; animation: scanmove 3s linear infinite; }
+@keyframes scanmove { from { background-position: 0 0; } to { background-position: 0 22px; } }
+.scanphone__beam { position: absolute; left: 0; right: 0; height: 36%;
+  background: linear-gradient(180deg, rgba(31,158,143,0.45), transparent); animation: sweep 2.6s ease-in-out infinite; }
+@keyframes sweep { 0%,100% { top: -10%; } 50% { top: 72%; } }
+.scanphone__notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 54px; height: 7px; border-radius: 10px; background: #1c2c3d; z-index: 3; }
+.scanphone__dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--amber-400); box-shadow: 0 0 8px var(--amber-400); }
+
+/* before/after staging strip */
+.ba {
+  position: relative; border-radius: var(--radius-sm); overflow: hidden; aspect-ratio: 16/10;
+  border: 1px solid var(--slate-200);
+}
+.ba__half { position: absolute; inset: 0; display: grid; place-items: center; font-size: 3rem; }
+.ba__before { background: linear-gradient(180deg, #c3ccd2 0%, #d9dfe3 60%, #b8a890 60%); }
+.ba__after { background: linear-gradient(180deg, #6f8aa3 0%, #51708c 58%, #cda584 58%, #b89274 100%); clip-path: inset(0 0 0 50%); }
+.ba__label { position: absolute; bottom: 10px; z-index: 3; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 100px; }
+.ba__label--b { left: 10px; background: rgba(11,31,51,0.7); color: #fff; }
+.ba__label--a { right: 10px; background: var(--amber-500); color: var(--navy-900); }
+.ba__divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; z-index: 4; box-shadow: 0 0 8px rgba(0,0,0,0.3); }
+
 /* ---------- Reveal animation ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.in { opacity: 1; transform: none; }

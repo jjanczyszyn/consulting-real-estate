@@ -88,10 +88,21 @@ window.BEACON = (function () {
     { time: "06:33 AM", name: "T. Brennan", source: "Referral", q: "What's my condo worth in this market?", action: "Instant CMA · listing appt set", status: "Won" },
   ];
 
+  // ---- Immersive listings: 3D tour proof points (see Research page for tiers) ----
+  const tourStats = {
+    savesLift: 32,        // Zillow: 3D Home listings saved 32% more often [primary]
+    rentalViews: 44,      // Zillow rentals: +44% views with a 3D tour [primary]
+    fasterSale: 31,       // Texas Tech: sold up to 31% faster [primary]
+    priceLiftLow: 4, priceLiftHigh: 9, // +4–9% sale price [primary]
+    wantMore: 70,         // Zillow: 70% of buyers wish more listings had 3D tours [primary]
+    proShootCost: 500,    // pro Matterport shoot ~$350–600 [directional]
+    captureMin: 20,       // ~20 min iPhone capture
+  };
+
   // ---- Currency helpers ----
   const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
   const fmtK = (n) => n >= 1e6 ? "$" + (n / 1e6).toFixed(2) + "M" : "$" + Math.round(n / 1000) + "k";
   const fmtNum = (n) => Math.round(n).toLocaleString("en-US");
 
-  return { baseline, model, datasets, leadLog, fmt, fmtK, fmtNum };
+  return { baseline, model, datasets, leadLog, tourStats, fmt, fmtK, fmtNum };
 })();

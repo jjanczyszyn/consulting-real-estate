@@ -4,7 +4,7 @@ An illustrative consulting demo: how a residential brokerage (fictional **Harbor
 could integrate AI into its workflows, with modeled dollar value, real cited research, and a
 90-day MVP plan.
 
-**Live site:** https://jjanczyszyn.github.io/consulting-real-estate/
+**Live site:** https://real-estate.justinalydia.com/
 
 ## Pages
 - `index.html` — overview, first-principles case, solution grid
