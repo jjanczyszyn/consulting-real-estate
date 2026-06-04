@@ -1,43 +1,45 @@
-/* Lightweight interactive 3D-tour mockup controller */
+/* Before/after staging slider — drag the handle to reveal the AI-staged version */
 (function () {
-  const root = document.getElementById("tour");
-  if (!root) return;
+  const sliders = document.querySelectorAll(".ba-slider");
+  sliders.forEach((slider) => {
+    const before = slider.querySelector(".ba-before");
+    const handle = slider.querySelector(".ba-handle");
+    if (!before || !handle) return;
+    let dragging = false;
 
-  const scenes = Array.from(root.querySelectorAll(".tour__scene"));
-  const pips = Array.from(root.querySelectorAll(".tour__pip"));
-  const mapRooms = Array.from(root.querySelectorAll(".tour__map .room"));
-  const roomTag = root.querySelector(".tour__roomtag .name");
-  const order = scenes.map(s => s.dataset.room);
-  let idx = 0;
-  let timer = null;
+    function setPct(pct) {
+      pct = Math.max(0, Math.min(100, pct));
+      before.style.clipPath = "inset(0 " + (100 - pct) + "% 0 0)";
+      handle.style.left = pct + "%";
+    }
+    function fromEvent(e) {
+      const rect = slider.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      setPct((x / rect.width) * 100);
+    }
 
-  function go(i) {
-    idx = (i + scenes.length) % scenes.length;
-    const room = order[idx];
-    scenes.forEach((s, k) => s.classList.toggle("active", k === idx));
-    pips.forEach((p, k) => p.classList.toggle("on", k === idx));
-    mapRooms.forEach(r => r.classList.toggle("active", r.dataset.room === room));
-    if (roomTag) roomTag.textContent = scenes[idx].dataset.label || room;
-  }
-  function next() { go(idx + 1); }
-  function prev() { go(idx - 1); }
+    slider.addEventListener("pointerdown", (e) => { dragging = true; slider.setPointerCapture?.(e.pointerId); fromEvent(e); });
+    slider.addEventListener("pointermove", (e) => { if (dragging) fromEvent(e); });
+    slider.addEventListener("pointerup", () => { dragging = false; });
+    slider.addEventListener("pointercancel", () => { dragging = false; });
+    // touch fallback
+    slider.addEventListener("touchstart", (e) => { fromEvent(e); }, { passive: true });
+    slider.addEventListener("touchmove", (e) => { fromEvent(e); }, { passive: true });
 
-  function autoplay() { stop(); timer = setInterval(next, 3200); }
-  function stop() { if (timer) clearInterval(timer); timer = null; }
+    // gentle auto-demo nudge when scrolled into view
+    new IntersectionObserver((entries, obs) => {
+      if (entries[0].isIntersecting) {
+        let p = 50, dir = -1, steps = 0;
+        const t = setInterval(() => {
+          p += dir * 2; steps++;
+          if (p <= 28 || p >= 72) dir *= -1;
+          setPct(p);
+          if (steps > 44) { clearInterval(t); setPct(50); }
+        }, 28);
+        obs.disconnect();
+      }
+    }, { threshold: 0.5 }).observe(slider);
 
-  root.querySelector(".tour__nav--next")?.addEventListener("click", () => { next(); autoplay(); });
-  root.querySelector(".tour__nav--prev")?.addEventListener("click", () => { prev(); autoplay(); });
-  pips.forEach((p, k) => p.addEventListener("click", () => { go(k); autoplay(); }));
-  mapRooms.forEach(r => r.addEventListener("click", () => { go(order.indexOf(r.dataset.room)); autoplay(); }));
-  root.querySelectorAll(".hotspot[data-go]").forEach(h =>
-    h.addEventListener("click", () => { go(order.indexOf(h.dataset.go)); autoplay(); }));
-
-  root.addEventListener("mouseenter", stop);
-  root.addEventListener("mouseleave", autoplay);
-
-  go(0);
-  // start autoplay only when scrolled into view
-  new IntersectionObserver((e, obs) => {
-    if (e[0].isIntersecting) { autoplay(); obs.disconnect(); }
-  }, { threshold: 0.4 }).observe(root);
+    setPct(50);
+  });
 })();

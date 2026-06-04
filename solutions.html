@@ -193,49 +193,29 @@
           </div>
         </div>
         <div style="padding:26px 30px">
-          <div class="tour" id="tour">
-            <div class="tour__viewer">
-              <div class="tour__scene scene-living active" data-room="living" data-label="Living Room">
-                <span class="tour__furn">🛋️</span>
-                <span class="hotspot" style="top:46%;left:80%" data-go="kitchen" title="Walk to kitchen">›</span>
+          <div class="grid grid--2" style="align-items:start;gap:22px">
+            <div>
+              <div class="media-tour">
+                <span class="media-tour__tag"><span class="live">●</span> Live 3D tour</span>
+                <iframe src="https://my.matterport.com/show/?m=JGPnGQ6hosj&play=1&qs=1"
+                  allow="fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"
+                  title="Sample residential 3D property tour"></iframe>
               </div>
-              <div class="tour__scene scene-kitchen" data-room="kitchen" data-label="Kitchen">
-                <span class="tour__furn">🍳</span>
-                <span class="hotspot" style="top:52%;left:18%" data-go="living">‹</span>
-                <span class="hotspot" style="top:60%;left:80%" data-go="bedroom">›</span>
-              </div>
-              <div class="tour__scene scene-bedroom" data-room="bedroom" data-label="Primary Bedroom">
-                <span class="tour__furn">🛏️</span>
-                <span class="hotspot" style="top:55%;left:80%" data-go="bath">›</span>
-              </div>
-              <div class="tour__scene scene-bath" data-room="bath" data-label="Bathroom">
-                <span class="tour__furn">🛁</span>
-                <span class="hotspot" style="top:55%;left:18%" data-go="living">‹</span>
-              </div>
-              <div class="tour__roomtag">📍 <span class="name">Living Room</span></div>
-              <div class="tour__badge">Virtually staged</div>
-              <div class="tour__controls">
-                <button class="tour__nav tour__nav--prev" aria-label="Previous room">‹</button>
-                <div class="tour__pips">
-                  <span class="tour__pip on"></span><span class="tour__pip"></span>
-                  <span class="tour__pip"></span><span class="tour__pip"></span>
-                </div>
-                <button class="tour__nav tour__nav--next" aria-label="Next room">›</button>
-              </div>
+              <p class="media-cap" style="color:var(--slate-500)">A real 3D-captured home — drag to look, click the
+                markers to walk through. The same tour an agent produces from an iPhone in ~20 minutes.
+                <a href="https://my.matterport.com/show/?m=JGPnGQ6hosj" target="_blank" rel="noopener"
+                style="color:var(--amber-500);white-space:nowrap">Open full tour ↗</a></p>
             </div>
-            <div class="tour__map">
-              <h4>Floor plan · tap a room</h4>
-              <svg viewBox="0 0 200 140" role="img" aria-label="Interactive floor plan">
-                <rect class="room active" data-room="living" x="4" y="4" width="100" height="80" rx="3"/>
-                <text class="rlabel" x="54" y="47" text-anchor="middle">Living</text>
-                <rect class="room" data-room="kitchen" x="108" y="4" width="88" height="80" rx="3"/>
-                <text class="rlabel" x="152" y="47" text-anchor="middle">Kitchen</text>
-                <rect class="room" data-room="bedroom" x="4" y="88" width="100" height="48" rx="3"/>
-                <text class="rlabel" x="54" y="115" text-anchor="middle">Bedroom</text>
-                <rect class="room" data-room="bath" x="108" y="88" width="88" height="48" rx="3"/>
-                <text class="rlabel" x="152" y="115" text-anchor="middle">Bath</text>
-              </svg>
-              <p class="tour__capnote">Scanned in <b>~20 min</b> on an iPhone, AI-staged, walkable <b>24/7</b>.</p>
+            <div>
+              <div class="ba-slider">
+                <img class="ba-after" src="assets/img/staging-after.jpg" alt="Living room, virtually staged">
+                <img class="ba-before" src="assets/img/staging-before.jpg" alt="The same room empty, before staging">
+                <div class="ba-handle"><div class="ba-handle__grip">⇆</div></div>
+                <span class="ba-tag ba-tag-l">Before · empty</span>
+                <span class="ba-tag ba-tag-r">After · AI-staged</span>
+              </div>
+              <p class="media-cap" style="color:var(--slate-500)">Virtual staging — drag the slider. An empty room
+                furnished by AI for a few dollars, so every listing shows well.</p>
             </div>
           </div>
 
